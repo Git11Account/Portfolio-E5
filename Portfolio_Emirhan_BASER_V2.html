@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio E5 — Emirhan BASER | BTS SIO SLAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --card: #16161f;
+  --border: #2a2a3a;
+  --accent: #6c63ff;
+  --accent2: #ff6584;
+  --accent3: #43e97b;
+  --text: #e8e8f0;
+  --muted: #8888a8;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(10, 10, 15, 0.8); backdrop-filter: blur(10px);
+  padding: 1.5rem 2rem; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border);
+}
+
+nav a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.9rem; margin-left: 2rem; transition: 0.3s; }
+nav a:hover { color: var(--accent); }
+
+section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section-title { font-family: var(--mono); color: var(--accent); margin-bottom: 3rem; text-transform: uppercase; font-size: 1.5rem; letter-spacing: 2px; }
+
+.card { background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 12px; transition: 0.3s; height: 100%; }
+.card:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+.btn {
+  display: inline-block; padding: 0.8rem 1.5rem; background: var(--accent); color: white;
+  text-decoration: none; border-radius: 5px; font-family: var(--mono); transition: 0.3s; margin-top: 1rem;
+}
+.btn:hover { opacity: 0.9; transform: scale(1.05); }
+
+/* Lab Interactif Styles */
+#sql-lab { border: 2px solid var(--accent2); background: #1a1a25; }
+.code-box { background: #000; color: #43e97b; padding: 1rem; border-radius: 5px; font-family: var(--mono); font-size: 0.85rem; margin: 1rem 0; overflow-x: auto; }
+.status { font-weight: bold; padding: 5px 10px; border-radius: 3px; display: inline-block; margin-bottom: 10px; }
+.status.danger { background: #ff4757; color: white; }
+.status.safe { background: #2ed573; color: white; }
+
+footer { padding: 4rem 2rem; text-align: center; border-top: 1px solid var(--border); margin-top: 4rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div style="font-weight:700; color:var(--accent);">E. BASER</div>
+  <div>
+    <a href="#projets">Projets</a>
+    <a href="#rapport">Rapport Stage</a>
+    <a href="#veille">Veille & Lab</a>
+    <a href="#competences">Tableau E5</a>
+  </div>
+</nav>
+
+<section id="hero" style="text-align:center; padding-top:10rem;">
+  <h1 style="font-size:3.5rem; margin-bottom:1rem;">Emirhan BASER</h1>
+  <p style="font-family:var(--mono); color:var(--accent); font-size:1.2rem;">Futur Développeur d'Applications · BTS SIO SLAM</p>
+</section>
+
+<!-- SECTION RAPPORT DE STAGE -->
+<section id="rapport">
+  <h2 class="section-title">Rapport de Stage E5</h2>
+  <div class="card">
+    <p style="margin-bottom: 2rem;">Retrouvez ici mon rapport de stage complet couvrant mes expériences au <strong>Grand Verdun</strong> et au <strong>Cabinet Médical Dhyvert</strong>.</p>
+    <div style="width: 100%; height: 600px; background: #2a2a3a; border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+      <!-- Intégration du PDF -->
+      <embed src="Rapport_de_Stage_Emirhan_BASER_V2.pdf" type="application/pdf" width="100%" height="100%" />
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="Rapport_de_Stage_Emirhan_BASER_V2.pdf" class="btn" download>Télécharger le Rapport (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION VEILLE TECHNOLOGIQUE & LAB INTERACTIF -->
+<section id="veille">
+  <h2 class="section-title">Veille Technologique & Cybersécurité</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Sujet : La protection contre les injections SQL</h3>
+      <p>Ma veille technologique porte sur l'évolution des techniques d'attaques sur les bases de données et les méthodes de défense modernes dans les architectures MVC.</p>
+      <ul style="margin: 1rem 0; color: var(--muted); font-size: 0.9rem;">
+        <li><strong>Outils de veille :</strong> Feedly, OWASP Top 10, Cert-FR.</li>
+        <li><strong>Focus :</strong> Passage du SQL brut aux requêtes préparées (PDO) et ORM.</li>
+      </ul>
+      <p>Cette veille a été directement appliquée sur mon projet de gestion médicale pour assurer la confidentialité des données patients.</p>
+    </div>
+
+    <!-- LAB INTERACTIF -->
+    <div class="card" id="sql-lab">
+      <h3><span style="color:var(--accent2)">[LAB]</span> Simulateur SQL Injection</h3>
+      <p style="font-size: 0.9rem; margin-bottom: 1rem;">Testez l'impact d'une faille de sécurité sur un formulaire de connexion classique.</p>
+      
+      <div id="lab-content">
+        <div class="status danger" id="lab-status">État : Système Vulnérable</div>
+        <div class="code-box" id="code-display">
+          // Requête SQL vulnérable :<br>
+          "SELECT * FROM users WHERE user = '$input' AND pass = '$pass'";
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn" style="background:var(--accent2)" onclick="runAttack()">Lancer l'attaque SQL</button>
+          <button class="btn" style="background:var(--accent3); color:#000" onclick="applyFix()">Appliquer PDO (Correctif)</button>
+        </div>
+      </div>
+      <div id="attack-result" style="margin-top: 15px; font-size: 0.85rem; display: none;">
+        <p style="color:var(--accent2)">🚨 <strong>ACCÈS ACCORDÉ :</strong> L'attaquant a injecté <code style="background:#000; padding:2px;">' OR 1=1 --</code>. La condition est toujours vraie, la base de données renvoie tous les profils sans mot de passe.</p>
+      </div>
+      <div id="fix-result" style="margin-top: 15px; font-size: 0.85rem; display: none;">
+        <p style="color:var(--accent3)">✅ <strong>SÉCURISÉ :</strong> Utilisation de <code>prepare()</code> et <code>execute()</code>. Les caractères spéciaux sont neutralisés, l'attaque échoue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION TABLEAU COMPETENCES (EX E5) -->
+<section id="competences">
+  <h2 class="section-title">Tableau de Synthèse E5</h2>
+  <div class="card" style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+      <thead>
+        <tr style="border-bottom:2px solid var(--accent);">
+          <th style="padding:1rem; text-align:left;">Compétences</th>
+          <th style="padding:1rem;">Grand Verdun</th>
+          <th style="padding:1rem;">Cabinet Dhyvert</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:1rem;">Gérer le patrimoine informatique</td><td style="text-align:center;">✓✓</td><td style="text-align:center;">✓</td></tr>
+        <tr><td style="padding:1rem;">Développer la présence web</td><td style="text-align:center;">-</td><td style="text-align:center;">✓✓✓</td></tr>
+        <tr><td style="padding:1rem;">Répondre aux incidents / Support</td><td style="text-align:center;">✓✓✓</td><td style="text-align:center;">✓</td></tr>
+        <tr><td style="padding:1rem;">Travailler en mode projet</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Emirhan BASER · Portfolio BTS SIO SLAM 2026</p>
+</footer>
+
+<script>
+function runAttack() {
+    document.getElementById('code-display').innerHTML = "// Injection détectée !<br>SELECT * FROM users WHERE user = '' OR 1=1 --' AND pass = '...';";
+    document.getElementById('attack-result').style.display = 'block';
+    document.getElementById('fix-result').style.display = 'none';
+    document.getElementById('lab-status').className = 'status danger';
+    document.getElementById('lab-status').innerText = 'État : SYSTÈME PIRATÉ';
+}
+
+function applyFix() {
+    document.getElementById('code-display').innerHTML = "// Requête sécurisée (PDO) :<br>$stmt = $db->prepare('SELECT * FROM users WHERE user = :u');<br>$stmt->execute(['u' => $input]);";
+    document.getElementById('attack-result').style.display = 'none';
+    document.getElementById('fix-result').style.display = 'block';
+    document.getElementById('lab-status').className = 'status safe';
+    document.getElementById('lab-status').innerText = 'État : SYSTÈME PROTÉGÉ';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio E5 — Emirhan BASER</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --bg2: #111118;
+        --card: #16161f;
+        --border: #2a2a3a;
+        --accent: #6c63ff;
+        --accent2: #ff6584;
+        --accent3: #43e97b;
+        --text: #e8e8f0;
+        --muted: #8888a8;
+        --mono: "Space Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(10, 10, 15, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+      }
+      nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        margin-left: 1.5rem;
+      }
+      section {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .section-title {
+        font-family: var(--mono);
+        color: var(--accent);
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        font-size: 1.3rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 2rem;
+        border-radius: 12px;
+        height: 100%;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+      .gallery-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      .gallery-item:hover {
+        border-color: var(--accent);
+        transform: translateY(-5px);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+      .gallery-caption {
+        padding: 1rem;
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        background: var(--accent);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-family: var(--mono);
+        border: none;
+        cursor: pointer;
+        margin-top: 1rem;
+      }
+
+      #sql-lab {
+        border: 2px solid var(--accent2);
+      }
+      .code-box {
+        background: #000;
+        color: #43e97b;
+        padding: 1rem;
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        margin: 1rem 0;
+        min-height: 80px;
+      }
+      .status {
+        font-weight: bold;
+        padding: 4px 10px;
+        border-radius: 3px;
+        display: inline-block;
+        margin-bottom: 10px;
+        font-family: var(--mono);
+      }
+      .status.danger {
+        background: #ff4757;
+        color: white;
+      }
+      .status.safe {
+        background: #2ed573;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div style="font-weight: 700; color: var(--accent)">E. BASER</div>
+      <div>
+        <a href="#missions">Réalisations</a><a href="#rapport">Rapport</a
+        ><a href="#veille">Veille & Lab</a>
+      </div>
+    </nav>
+
+    <section id="hero" style="text-align: center; padding-top: 10rem">
+      <h1 style="font-size: 3rem">Portfolio BTS SIO</h1>
+      <p style="color: var(--accent); font-family: var(--mono)">
+        Session 2026 · Parcours SLAM
+      </p>
+    </section>
+
+    <section id="missions">
+      <h2 class="section-title">Réalisations (Grand Verdun)</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="Serveur_hp_pro_lite.jpg" alt="Serveur HP" />
+          <div class="gallery-caption">
+            <strong>Serveur HP ProLiant</strong><br />Modèle ProLite -
+            Maintenance.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="HDD_RAID_serveur.jpg" alt="HDD RAID" />
+          <div class="gallery-caption">
+            <strong>Système RAID</strong><br />Gestion des baies de disques.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="badgeuse_photo_1.jpg" alt="Badgeuse 1" />
+          <div class="gallery-caption">
+            <strong>Badgeuse (Photo 1)</strong><br />Analyse de la panne.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="badgeuse_photo_2.jpg" alt="Badgeuse 2" />
+          <div class="gallery-caption">
+            <strong>Badgeuse (Photo 2)</strong><br />Réparation terminée.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="camera_reunion_distanciel.jpg" alt="Caméra" />
+          <div class="gallery-caption">
+            <strong>Vidéoconférence</strong><br />Caméra pour réunion.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="fortitoken_interface.jpg" alt="FortiToken" />
+          <div class="gallery-caption">
+            <strong>FortiToken</strong><br />Interface de sécurité MFA.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="transfert_info_ssd_changement.jpg" alt="Transfert SSD" />
+          <div class="gallery-caption">
+            <strong>Migration SSD</strong><br />Transfert de données agents.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="serveur_interieur_boitier.jpg" alt="Interieur" />
+          <div class="gallery-caption">
+            <strong>Boîtier Serveur</strong><br />Vue interne des composants.
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="raid_boitier.jpg" alt="Raid Boitier" />
+          <div class="gallery-caption">
+            <strong>Contrôleur RAID</strong><br />Détail du boîtier de stockage.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rapport">
+      <h2 class="section-title">Rapport de Stage</h2>
+      <div class="card">
+        <embed
+          src="Rapport_de_Stage_Emirhan_BASER_V2.pdf"
+          type="application/pdf"
+          width="100%"
+          height="500px"
+        />
+        <div style="text-align: center">
+          <a href="Rapport_de_Stage_Emirhan_BASER_V2.pdf" class="btn" download
+            >Télécharger le PDF</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="veille">
+      <h2 class="section-title">Veille & Lab Interactif</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Protection SQL Injection</h3>
+          <p>
+            Analyse des failles de sécurité et parade via les requêtes
+            préparées.
+          </p>
+          <ul style="margin: 1rem; color: var(--muted); font-size: 0.9rem">
+            <li>Outils : OWASP, Flux RSS.</li>
+            <li>Pratique : Projet Médical (PDO).</li>
+          </ul>
+        </div>
+        <div class="card" id="sql-lab">
+          <h3>[LAB] Simulateur SQL</h3>
+          <div class="status danger" id="lab-status">
+            État : Système Vulnérable
+          </div>
+          <div class="code-box" id="code-display">
+            SELECT * FROM users WHERE user = '$input';
+          </div>
+          <button
+            class="btn"
+            style="background: var(--accent2)"
+            onclick="runAttack()"
+          >
+            Lancer l'attaque
+          </button>
+          <button
+            class="btn"
+            style="background: var(--accent3); color: #000"
+            onclick="applyFix()"
+          >
+            Appliquer PDO
+          </button>
+          <div
+            id="res"
+            style="margin-top: 10px; font-size: 0.8rem; display: none"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function runAttack() {
+        document.getElementById("code-display").innerHTML =
+          "SELECT * FROM users WHERE user = '' OR 1=1 --';";
+        document.getElementById("lab-status").className = "status danger";
+        document.getElementById("lab-status").innerText = "État : PIRATÉ";
+        document.getElementById("res").style.display = "block";
+        document.getElementById("res").innerHTML =
+          "<span style='color:var(--accent2)'>🚨 Injection réussie : Connexion sans mot de passe !</span>";
+      }
+      function applyFix() {
+        document.getElementById("code-display").innerHTML =
+          "$stmt = $db->prepare('SELECT * FROM users WHERE user = ?');<br>$stmt->execute([$input]);";
+        document.getElementById("lab-status").className = "status safe";
+        document.getElementById("lab-status").innerText = "État : PROTÉGÉ";
+        document.getElementById("res").style.display = "block";
+        document.getElementById("res").innerHTML =
+          "<span style='color:var(--accent3)'>✅ Sécurisé par préparation de requête.</span>";
+      }
+    </script>
+  </body>
+</html>
